@@ -30,7 +30,7 @@ services:
       LITELLM_MASTER_KEY: "${LITELLM_MASTER_KEY:?Set LITELLM_MASTER_KEY}"
       LITELLM_SALT_KEY: "${LITELLM_SALT_KEY:?Set LITELLM_SALT_KEY}"
     ports:
-      - "127.0.0.1:4000:4000"
+      - "4000:4000"
     networks:
       - ii-infra
 

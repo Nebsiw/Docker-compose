@@ -12,7 +12,7 @@ services:
     volumes:
       - openwebui-data:/app/backend/data
     ports:
-      - "127.0.0.1:3000:8080"
+      - "3000:8080"
     networks:
       - ii-infra
 
