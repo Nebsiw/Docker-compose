@@ -31,6 +31,7 @@ services:
       DATABASE_URL: "postgresql://litellm:${POSTGRES_PASSWORD}@litellm-gateway-db:5432/litellm"
       LITELLM_MASTER_KEY: "${LITELLM_MASTER_KEY:?Set LITELLM_MASTER_KEY}"
       LITELLM_SALT_KEY: "${LITELLM_SALT_KEY:?Set LITELLM_SALT_KEY}"
+      STORE_MODEL_IN_DB: "True"
     ports:
       - "4000:4000"
     networks:
