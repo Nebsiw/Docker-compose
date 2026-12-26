@@ -26,7 +26,7 @@ services:
     depends_on:
       litellm-gateway-db:
         condition: service_healthy
-    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    command: ["--port", "4000"]
     environment:
       DATABASE_URL: "postgresql://litellm:${POSTGRES_PASSWORD}@litellm-gateway-db:5432/litellm"
       LITELLM_MASTER_KEY: "${LITELLM_MASTER_KEY:?Set LITELLM_MASTER_KEY}"
