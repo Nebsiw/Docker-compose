@@ -1,0 +1,24 @@
+name: open-webui-compose
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    restart: unless-stopped
+    environment:
+      OPENAI_API_BASE_URL: http://litellm-gateway:4000/v1
+      OPENAI_API_KEY: "${OPENAI_API_KEY:?Generate a LiteLLM virtual key first}"
+      WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY:?Set WEBUI_SECRET_KEY}"
+      WEBUI_AUTH: "true"
+    volumes:
+      - openwebui-data:/app/backend/data
+    ports:
+      - "127.0.0.1:3000:8080"
+    networks:
+      - ii-infra
+
+volumes:
+  openwebui-data:
+    external: true
+networks:
+  ii-infra:
+    external: true

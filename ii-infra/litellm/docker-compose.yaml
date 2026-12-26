@@ -1,0 +1,42 @@
+name: llm-gateway-compose
+
+services:
+  litellm-gateway-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}"
+    volumes:
+      - litellm-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm -d litellm"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - ii-infra
+
+  litellm-gateway:
+    image: docker.litellm.ai/berriai/litellm:main-stable
+    restart: unless-stopped
+    depends_on:
+      litellm-gateway-db:
+        condition: service_healthy
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      DATABASE_URL: "postgresql://litellm:${POSTGRES_PASSWORD}@litellm-gateway-db:5432/litellm"
+      LITELLM_MASTER_KEY: "${LITELLM_MASTER_KEY:?Set LITELLM_MASTER_KEY}"
+      LITELLM_SALT_KEY: "${LITELLM_SALT_KEY:?Set LITELLM_SALT_KEY}"
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks:
+      - ii-infra
+
+volumes:
+  litellm-db:
+    external: true
+networks:
+  ii-infra:
+    external: true
