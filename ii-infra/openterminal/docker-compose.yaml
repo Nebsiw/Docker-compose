@@ -2,6 +2,7 @@ name: open-terminal-compose
 
 services:
   open-terminal:
+    container_name: open-terminal
     image: ghcr.io/open-webui/open-terminal:latest
     restart: unless-stopped
     environment:
