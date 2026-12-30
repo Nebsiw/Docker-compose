@@ -8,12 +8,10 @@ services:
     environment:
      - SEARXNG_BASE_URL=http://localhost:8080/
     volumes:
-      - searxng-settings:/etc/searxng
+      - /data/docker/volumes/searxng-settings/_data/settings.yml:/etc/searxng/settings.yml:ro
     networks:
       - ii-infra
-volumes:
-  searxng-settings:
-    external: true
+
 networks:
   ii-infra:
     external: true
