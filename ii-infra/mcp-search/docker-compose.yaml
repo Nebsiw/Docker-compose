@@ -8,6 +8,6 @@ services:
     environment:
       - SEARXNG_URL=http://searxng:8080
       - MCP_TOKEN=${MCP_TOKEN:?set MCP_TOKEN in .env}
-    depends_on:
-      - searxng
+#    depends_on:
+#      - searxng
     restart: unless-stopped
