@@ -11,3 +11,9 @@ services:
 #    depends_on:
 #      - searxng
     restart: unless-stopped
+    networks:
+      - ii-infra
+
+networks:
+  ii-infra:
+    external: true
