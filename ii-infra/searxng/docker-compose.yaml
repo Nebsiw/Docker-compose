@@ -1,0 +1,19 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    ports:
+      - "8888:8080"
+    environment:
+     - SEARXNG_BASE_URL=http://localhost:8080/
+    volumes:
+      - searxng-settings/settings.yml:/etc/searxng/settings.yml:ro
+    networks:
+      - ii-infra
+volumes:
+  searxng-settings:
+    external: true
+networks:
+  ii-infra:
+    external: true

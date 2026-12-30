@@ -1,0 +1,13 @@
+name: mcp-search-compose
+services:
+  mcp-search:
+    container_name: mcp-search
+    image: 192.168.10.44:8081/docker-metasoft/it-infra/mcp-search:latest
+    ports:
+      - "8881:8001"
+    environment:
+      - SEARXNG_URL=http://searxng:8080
+      - MCP_TOKEN=${MCP_TOKEN:?set MCP_TOKEN in .env}
+    depends_on:
+      - searxng
+    restart: unless-stopped

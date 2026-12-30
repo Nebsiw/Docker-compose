@@ -1,0 +1,10 @@
+use_default_settings: true
+
+server:
+  secret_key: "90b79a4e5413761106c6e9b7f06725cf8e23ed48766054266c42eeeee7c228e8"
+  limiter: false
+
+search:
+  formats:
+    - html
+    - json
