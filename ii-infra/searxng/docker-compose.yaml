@@ -8,7 +8,7 @@ services:
     environment:
      - SEARXNG_BASE_URL=http://localhost:8080/
     volumes:
-      - searxng-settings:/etc/searxng/settings.yml
+      - searxng-settings:/etc/searxng
     networks:
       - ii-infra
 volumes:
